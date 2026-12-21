@@ -12,4 +12,4 @@ COPY cnn_predict.py best_tuned_cnn.keras ./
 EXPOSE 9696
 
 # Use 1 worker & --preload so the CNN loads into RAM once
-ENTRYPOINT ["gunicorn", "--bind=0.0.0.0:9696", "--workers=1", "--threads=4", "--preload", "cnn_predict:app"]
+ENTRYPOINT ["gunicorn", "--bind=0.0.0.0:9696", "--workers=1","--timeout=120", "cnn_predict:app"]
