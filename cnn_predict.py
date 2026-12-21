@@ -23,7 +23,7 @@ def predict():
     image_bytes = request.files['file'].read()
     x_input = preprocess_image(image_bytes)
 
-    prob = float(model.predict(x_input, training=False)[0][0])
+    prob = float(model(x_input, training=False)[0][0])
     label = 'dog' if prob >= 0.5 else 'cat'
 
     result = {
