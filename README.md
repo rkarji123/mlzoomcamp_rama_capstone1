@@ -48,11 +48,15 @@ Model Architecture & Experimentation
 All models were trained on CPU for 25 epochs with a batch size of 32 using Binary Cross-Entropy loss and the Adam optimizer:
 
 Iteration	                       Input Size	    Architecture & Regularization Highlights	                                             Best Val Accuracy
+
 1. Baseline CNN                  64×64×3	      2 Conv2D blocks (32 filters each) + MaxPool + Dense(128)	                             80.65%
+   
 2. Deeper CNN + BatchNorm        96×96×3	      3 Conv2D blocks (32 → 64 → 128) + BatchNorm + MaxPool + Dense(128) + Dropout(0.5)	     87.30%
+   
 3. 4-Block CNN + LR Scheduler    96×96×3	      4 Conv2D blocks (32 → 64 → 128 → 256) + BatchNorm + MaxPool + Dense(128) + Dropout(0.5),
                                                 Adam (lr=0.0005), ReduceLROnPlateau	                                                   91.00%
-5. Hyperband Tuned CNN (Final)   96×96×3	Keras Tuner search across learning rate, dense units, and dropout rate (30 trials)	         91.90%
+   
+4. Hyperband Tuned CNN (Final)   96×96×3	      Keras Tuner search across learning rate, dense units, and dropout rate (30 trials)	   91.90%
 
 Model Architecture & ExperimentationExport to Sheets
 
@@ -70,7 +74,9 @@ Running Locally
 1. Clone the Repository & Install Dependencies
 
 git clone https://github.com/rkarji123/mlzoomcamp_rama_capstone1.git
+
 cd mlzoomcamp_rama_capstone1
+
 pip install -r requirements.txt
 
 
@@ -106,9 +112,9 @@ Run the test script against the container:
 python test_cnn_predict.py
 
 Or query the endpoint directly using curl:
-bash
-curl -X POST http://localhost:9696/predict \
-  -F "file=@dataset/single_prediction/cat_or_dog_1.jpg"
+
+
+curl -X POST http://localhost:9696/predict -F "file=@dataset/single_prediction/cat_or_dog_1.jpg"
 
 
 Example API Response
