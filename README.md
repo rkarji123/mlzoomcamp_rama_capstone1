@@ -11,25 +11,36 @@ This project is an end-to-end binary image classification service built to disti
 Dataset
 
 The dataset consists of 10,000 labeled RGB images across two classes (cats: 0, dogs: 1):
+
 • Training Set (dataset/training_set/): 8,000 images
+
 • Validation/Test Set (dataset/test_set/): 2,000 images
+
 • Single Prediction Samples (dataset/single_prediction/): Standalone images (cat_or_dog_1.jpg, cat_or_dog_2.jpg) used for inference verification
+
 • Source: https://github.com/rkarji123/mlzoomcamp_rama_capstone1/tree/main/dataset
 (Note: The dataset/ directory is excluded from the Docker image via .dockerignore to keep the production container lightweight.)
 
 Preprocessing & Data Augmentation
 
 • Training Pipeline: Images are resized to (96, 96) pixels, rescaled to [0,1], and augmented on the fly using random shear (0.2), zoom (0.2), and horizontal flips to prevent overfitting.
+
 • Validation & Inference Pipeline: Images are resized to (96, 96) and rescaled by 1/255.0 without augmentation.
 
 Repository Structure
 
 • dogs_and_cats_project.ipynb — Jupyter notebook documenting iterative CNN experiments, validation metrics, and Keras Tuner hyperparameter search.
+
 • cnn_train.py — Standalone training script implementing the best CNN architecture with ModelCheckpoint and ReduceLROnPlateau callbacks.
+
 • best_tuned_cnn.keras — Final saved Keras model artifact (91.90% validation accuracy) used for serving predictions.
+
 • cnn_predict.py — Flask web service exposing the /predict endpoint on port 9696.
+
 • test_cnn_predict.py — Client script that sends dataset/single_prediction/cat_or_dog_1.jpg to the running API and prints the JSON response.
+
 • requirements.txt — Python dependencies for training and serving.
+
 • Dockerfile & .dockerignore — Container setup built on python:3.11-slim running Gunicorn on port 9696.
 
 Model Architecture & Experimentation
@@ -48,7 +59,9 @@ Model Architecture & ExperimentationExport to Sheets
 Winning Hyperparameters (best_tuned_cnn.keras)
 
 • Convolutional Backbone: 4 blocks of Conv2D(32/64/128/256, kernel_size=3, activation='relu') → BatchNormalization → MaxPool2D(2, 2)
+
 • Classifier Head: Flatten → Dense(128, activation='relu') → Dropout(0.4) → Dense(1, activation='sigmoid')
+
 • Optimizer: Adam with learning_rate=0.0005
 
 Running Locally
